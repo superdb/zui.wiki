@@ -6,7 +6,7 @@ Thanks for contributing to Brim! Here are a few pointers to help you understand 
 
 A very high level overview of the boot process goes like this:
 
-The first file that get's run is `src/js/electron/main.js`. From there it will create a BrowserWindow and load the `search.html` file. That then loads JavaScript in  `src/js/search.js`. It creates the DOM needed to mount React, then renders the `src/js/components/App.js` component.
+The first file executed is `src/js/electron/main.js`. It will create a BrowserWindow and load the `search.html` file, which loads JavaScript in  `src/js/search.js`. `src/js/search.js` creates the DOM needed to mount React, then renders the `src/js/components/App.js` component.
 
 
 
@@ -36,7 +36,7 @@ A place for known app errors to be built.
 
 **/flows**
 
-Business logic for the app like `submitSearch` `createSpace` `exportResults`. These files contain redux thunks which allow them to access the state and dispatch actions.
+Business logic for the app like `submitSearch` `createSpace` `exportResults`. These files contain redux thunks which allow them to access state and dispatch actions.
 
 **/initializers**
 
@@ -44,7 +44,7 @@ Code that boots up in the browser window. It creates the redux store, adds ipc l
 
 **/lib**
 
-Generic structures that are helpful to have like `file`, `doc`, `win`,`is`,`transaction`. They have no knowledge of "Brim" and could be copy and pasted into another project.
+Generic structures that are helpful to have like `file`, `doc`, `win`,`is`,`transaction`. They are independent and could be used in another project.
 
 **/models**
 
@@ -52,7 +52,7 @@ Legacy location for domain specific structures.
 
 **/searches**
 
-Deprecated, used to be a place to issue the different types of searches within the app. These have been moved to `/flows`.
+Deprecated, this held logic to issue different types of searches within the app, now available in `/flows`.
 
 **/services**
 
@@ -64,7 +64,7 @@ All the redux reducers, actions, and selectors go in this directory. It's organi
 
 **/stdlib**
 
-Deprecated, put generic structures in `lib`.
+Deprecated, generic structures should now live in `lib`.
 
 **/style-theme**
 
@@ -76,7 +76,7 @@ Test helpers and test data. Actual unit tests should go next to the files they e
 
 **/types**
 
-A place for generic flow types that are used throughout the app. If you need to create a type that is specific to a component or a class, then define and export it from there.
+A place for generic flow types that are used throughout the app. If you need to create a type that is specific to a component or a class, define and export it from here.
 
 **/zqd**
 
@@ -156,7 +156,7 @@ Tests go right next to file they are testing with a `.test.js` suffix. Tests can
 * Utility classes
 * React Components
 
-However, it's not very easy to test React components in unit tests, so we don't have many. The integration tests help with coverage there.
+However, it's not easy to test React components in unit tests, so we don't have many. The integration tests help with coverage there.
 
 **Hooks**
 
@@ -181,7 +181,7 @@ Do not make new components using the React "Class" component API. Instead use th
 
 **Animation**
 
-There is no solid convention on how to create animations. We've attempted `anime.js`, `react-spring.js`, native Web Animations , and css animation/transition properties. New code can use any method they prefer and seems appropriate. I'd say avoid react-spring because there are lots of API changes coming in v9. In the future, for drag and drop (like dragging around the tabs), I'd like to try out `react-beautiful-dnd`. I think that could replace our usage of `react-spring` and make the code much more readable.
+There is no solid convention on how to create animations. We've attempted `anime.js`, `react-spring.js`, native Web Animations, and css animation/transition properties. New code can use any method they prefer and seems appropriate. Avoid react-spring because there are lots of API changes coming in v9. In the future, for drag and drop (like dragging around the tabs), we'd like to try out `react-beautiful-dnd`, which could replace our usage of `react-spring` and make the code more readable.
 
 **API Client**
 
