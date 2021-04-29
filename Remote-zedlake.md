@@ -1,12 +1,12 @@
-# Remote `zqd`
+# Remote `zed lake`
 
 - [Summary](#summary)
 - [About Cookbooks](#about-cookbooks)
 - [Limitations](#limitations)
-- [Background: Brim & `zqd`](#background-brim--zqd)
-- [Starting a Remote `zqd`](#starting-a-remote-zqd)
+- [Background: Brim & `lake`](#background-brim--lake)
+- [Starting a Remote `lake`](#starting-a-remote-lake)
 - [Importing Data](#importing-data)
-- [Accessing Our Remote `zqd`](#accessing-our-remote-zqd)
+- [Accessing Our Remote `lake`](#accessing-our-remote-lake)
 - [Contact us!](#contact-us)
 
 # Summary
@@ -44,7 +44,7 @@ some rough edges you may encounter as you work through the configurations
 described in this article.
 
 1. While **logs** can be imported from your local Brim app directly to a remote
-`zqd`, **packet captures** currently cannot. Any packet captures you wish to
+`lake`, **packet captures** currently cannot. Any packet captures you wish to
 access remotely will need to have been staged at the remote location. The steps
 below show how this is done.
 
@@ -59,28 +59,30 @@ new data as soon as it's added to a remote location. The steps below provide
 guidance on how to "refresh" the Brim interface to ensure all remote data is
 visible.
 
-# Background: Brim & `zqd`
+# Background: Brim & `zed lake`
 
 Since it's presented as an icon that can be double-clicked to launch it on
 your desktop, it's easy to think of Brim as a simple standalone application.
 However, the overall app experience is powered by a distributed "backend"
 architecture that includes multiple components.
 
-One essential component is [`zqd`](https://github.com/brimdata/zed/tree/main/ppl/cmd/zqd),
+One essential component is [`zed
+lake`](https://github.com/brimdata/zed/tree/main/cmd/zed/lake),
 a server-style process that manages the storage and querying of imported
-log/packet data.  Operations in `zqd` are invoked via a
-[REST API](https://en.wikipedia.org/wiki/Representational_state_transfer)
-that's utilized by a "client", such as the Brim app. The
-[`zapi`](https://github.com/brimdata/zed/blob/main/cmd/zed/README.md#zapi) command is also available
-as a command line client that can perform many of the same operations as the
-Brim app, and therefore may be useful in scripting and automation.
+log/packet data. Operations in `zed lake` are invoked via a [REST
+API](https://en.wikipedia.org/wiki/Representational_state_transfer) that's
+utilized by a "client", such as the Brim app. The
+[`zapi`](https://github.com/brimdata/zed/blob/main/cmd/zed/README.md#zapi)
+command is also available as a command line client that can perform many of the
+same operations as the Brim app, and therefore may be useful in scripting and
+automation.
 
 ![Brim zapi and zqd](media/Brim-zapi-zqd.png)
 
-The location where `zqd` stores imported data is known as the
-**Data Directory**. This location can be changed via a setting in Brim's
-**Preferences** menu. The default Data Directory locations on each platform
-are as follows:
+The location where `zed lake` stores imported data is known as the **Data
+Directory**. This location can be changed via a setting in Brim's
+**Preferences** menu. The default Data Directory locations on each platform are
+as follows:
 
 |**OS Platform**|**Location**|
 |---------------|------------|
