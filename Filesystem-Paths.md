@@ -70,7 +70,7 @@ categories of interest include:
 
 Generally you should not need to directly access the saved user data, though
 it may prove necessary during [[Troubleshooting]] or if you use
-[Zed](https://github.com/brimdata/zed/blob/main/cmd/zed/README.md)
+[Zed](https://github.com/brimdata/zed#quick-start)
 or [Brimcap](https://github.com/brimdata/brimcap/blob/main/README.md) CLI tools
 to perform scripted operations from outside the app against data that's stored
 behind Brim.
